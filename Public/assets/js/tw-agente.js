@@ -205,7 +205,7 @@
     var who = [name ? 'aqui é ' + name : '', f.cargo ? f.cargo + (f.empresa ? ' da ' + f.empresa : '') : (f.empresa || '')].filter(Boolean).join(', ');
     var rows = [['Empresa', viewOf(f, 'empresa')], ['Desafio', f.desafio], ['O que está em jogo', f.jogo], ['Prioridade', f.frente]]
       .filter(function (r) { return r[1]; });
-    var hello = 'Olá' + (socio ? ', ' + firstName(socio.nome) : '') + (who ? ', ' + who : '') + '. Vim pelo site da TW Consulting';
+    var hello = 'Olá' + (who ? ', ' + who : '') + '. Vim pelo site da TW Consulting';
     return [hello, '', 'Resumo que o agente de IA organizou comigo'].concat(rows.map(function (r) { return r[0] + ': ' + r[1]; })).join('\n');
   }
   function sugerido() { var s = normKey(state.ficha.socio || ''); return /henry/.test(s) ? 'henry' : (/adriana/.test(s) ? 'adriana' : (/miguel/.test(s) ? 'miguel' : '')); }
@@ -221,8 +221,7 @@
     });
     a.innerHTML = BUBBLE;
     var t = el('span', 'ag-wt');
-    t.appendChild(el('b', null, 'Falar com ' + socio.nome));
-    t.appendChild(el('small', null, socio.papel + (sugerido() === socio.id ? ' · sugerido para este tema' : '')));
+    t.appendChild(el('b', null, 'Direcionar seu caso para um sócio'));
     a.appendChild(t);
     if (sugerido() === socio.id) a.classList.add('sug');
     return a;
