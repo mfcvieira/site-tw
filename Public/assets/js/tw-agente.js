@@ -2,7 +2,7 @@
  * Agente de IA do site da TW Consulting (janela de conversa).
  * Adaptado do agente do iperform.ai: conversa de verdade com o modelo, uma pergunta por vez,
  * resumo "O desafio numa página" ao lado e, só com o caso qualificado e a autorização da pessoa,
- * botões para continuar no WhatsApp com um dos sócios.
+ * botão para continuar no WhatsApp com o sócio.
  *
  * LIGADO = true: o agente vale para todos os visitantes. O link de teste (?agente=teste) usa a
  * versão em teste das regras no servidor, e ?agente=off volta ao normal na aba. Com LIGADO = false,
@@ -32,7 +32,7 @@
   if (!LIGADO && !TESTE) return;
   document.documentElement.classList.add('agente-on');
 
-  var GREETING = 'Olá! Sou o agente de IA da TW Consulting\n\nQual é o principal desafio da sua empresa hoje?';
+  var GREETING = 'Olá! Sou o agente de IA da TW Consulting. Organizo o seu caso e encaminho ao sócio certo\n\nQual é o principal desafio da sua empresa hoje?';
   var STARTERS = [
     'Nossa receita cresce e a margem não acompanha',
     'Estamos avaliando uma aquisição',
@@ -291,7 +291,7 @@
     return c;
   }
   function showHand() {
-    var c = card('ag-hand', 'Pronto para os sócios', 'O seu desafio já está organizado');
+    var c = card('ag-hand', 'Pronto para o sócio', 'O seu desafio já está organizado');
     c.appendChild(el('div', 'ag-pre', waMessage(null)));
     var lab = el('label', 'ag-ok'), cb = el('input'), tx = el('span', null, 'Autorizo enviar este resumo a um sócio da TW Consulting pelo WhatsApp, conforme a ');
     cb.type = 'checkbox'; cb.checked = !!state.consent;
@@ -299,7 +299,7 @@
     var pa = el('a', null, 'Política de Privacidade'); pa.href = PRIV; pa.target = '_blank'; pa.rel = 'noopener';
     tx.appendChild(pa); lab.appendChild(cb); lab.appendChild(tx); c.appendChild(lab);
     if (state.socios && state.socios.length) {
-      c.appendChild(el('span', 'ag-hint', 'Escolha com quem quer falar. O WhatsApp abre com esta mensagem pronta, e você pode ajustar antes de enviar'));
+      c.appendChild(el('span', 'ag-hint', 'O WhatsApp abre com esta mensagem pronta, e você pode ajustar antes de enviar'));
       c.appendChild(socioList(''));
     } else {
       c.appendChild(el('span', 'ag-hint', NO_NUMBER));
@@ -358,13 +358,13 @@
     if (!f0.porte) falta.push('o faturamento aproximado');
     if (!f0.frente) falta.push('a prioridade (o que olhar primeiro)');
     if (!f0.nome || !f0.cargo || !f0.empresa) falta.push('quem fala: nome, cargo, empresa e cidade');
-    if (state.inv !== 'sim') falta.push('o aceite para encaminhar o resumo ao sócio indicado');
+    if (state.inv !== 'sim') falta.push('o aceite para encaminhar o resumo a um sócio');
     var page = '[Nota da página] Esta é a sua resposta número ' + n;
     if (f0.fatos) page += '. O que a pessoa já disse: ' + f0.fatos + '. Não pergunte de novo o que já foi respondido';
-    if (state.invited) page += '. Os botões de WhatsApp dos sócios já estão na tela: mantenha qualificado: sim e não repita o convite';
-    else if (!falta.length) page += '. Tudo pronto: se o caso combinar com a TW, marque qualificado: sim e diga que a pessoa escolhe com quem falar nos botões de WhatsApp logo abaixo';
+    if (state.invited) page += '. O botão de WhatsApp já está na tela: mantenha qualificado: sim e não repita o convite';
+    else if (!falta.length) page += '. Tudo pronto: se o caso combinar com a TW, marque qualificado: sim e diga que o botão de WhatsApp logo abaixo abre a conversa com o sócio, com o resumo pronto';
     else {
-      page += '. Ainda falta, na ordem das etapas: ' + falta.join('; ') + '. Uma pergunta por vez, ligada à última resposta, sem repetir pergunta já feita. Não fale dos botões antes disso';
+      page += '. Ainda falta, na ordem das etapas: ' + falta.join('; ') + '. Uma pergunta por vez, ligada à última resposta, sem repetir pergunta já feita. Não fale do botão de WhatsApp antes disso';
       if (n >= 8) page += '. A conversa já está longa: pergunte só o que falta, de forma direta';
       if (state.qual === 'nao') page += '. Você já tinha indicado o LinkedIn: se a pessoa mostrar um caso que combina com a TW, retome e pergunte só o que falta';
     }

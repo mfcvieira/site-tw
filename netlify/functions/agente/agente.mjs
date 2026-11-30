@@ -8,8 +8,8 @@
  * Variáveis no Netlify (Project configuration > Environment variables):
  *   AGENTE_ANTHROPIC_KEY   chave da API da Anthropic (console.anthropic.com)
  *   AGENTE_MODELO          id do modelo (docs.claude.com > Models)
- *   AGENTE_WA_HENRY, AGENTE_WA_MIGUEL, AGENTE_WA_ADRIANA
- *                          55 + DDD + número, só dígitos. Sócio sem número não aparece
+ *   AGENTE_WA_MIGUEL       55 + DDD + número, só dígitos. Sem número, o botão não aparece
+ *                          (AGENTE_WA_HENRY e AGENTE_WA_ADRIANA ficam no Netlify, sem uso desde 30/11/2026)
  *   AGENTE_MAX_MSGS        opcional: mensagens do visitante por conversa (padrão 20)
  *   AGENTE_MODELO_TESTE    opcional: modelo do link de teste (padrão: o mesmo de AGENTE_MODELO)
  *   AGENTE_API_URL         opcional, só para teste local: endereço de uma API simulada
@@ -24,10 +24,12 @@ import REGRAS_TESTE from './regras-teste.mjs';
 
 const API_URL = 'https://api.anthropic.com/v1/messages';
 const MODELOS_TESTE = ['claude-opus-5-5', 'claude-sonnet-5-5'];
+// Desde 30/11/2026 todo resumo vai para o WhatsApp do Miguel, que direciona ao sócio do tema.
+// Para voltar a mostrar os três, reponha:
+//   { id: 'henry', nome: 'Henry Costa', papel: 'Estratégia, varejo e produto', env: 'AGENTE_WA_HENRY' },
+//   { id: 'adriana', nome: 'Adriana Hirano', papel: 'Sourcing e categorias', env: 'AGENTE_WA_ADRIANA' },
 const SOCIOS = [
-  { id: 'henry', nome: 'Henry Costa', papel: 'Estratégia, varejo e produto', env: 'AGENTE_WA_HENRY' },
-  { id: 'miguel', nome: 'Miguel Vieira', papel: 'Estratégia, M&A e IA', env: 'AGENTE_WA_MIGUEL' },
-  { id: 'adriana', nome: 'Adriana Hirano', papel: 'Sourcing e categorias', env: 'AGENTE_WA_ADRIANA' },
+  { id: 'miguel', nome: 'Miguel Vieira', papel: 'Sócio da TW Consulting', env: 'AGENTE_WA_MIGUEL' },
 ];
 // além destes, a frente (regras antigas) ou a prioridade (regras novas)
 const OBRIGATORIOS = ['nome', 'cargo', 'empresa', 'porte', 'desafio', 'emjogo'];
